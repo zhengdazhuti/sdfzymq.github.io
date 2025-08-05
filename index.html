@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>教师羽毛球比赛计分系统</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>教师羽毛球比赛计分系统</h1>
+        </header>
+
+        <nav>
+            <ul>
+                <li><button id="btn-add-teacher">添加教师</button></li>
+                <li><button id="btn-team-match">组队与比赛</button></li>
+                <li><button id="btn-view-records">比赛记录</button></li>
+                <li><button id="btn-view-rankings">查看排名</button></li>
+            </ul>
+        </nav>
+
+        <main>
+            <section id="add-teacher-section" class="section">
+                <h2>添加教师</h2>
+                <input type="text" id="teacher-name" placeholder="输入教师姓名">
+                <button id="confirm-add-teacher">确认添加</button>
+                <div id="teachers-list"></div>
+            </section>
+
+            <section id="team-match-section" class="section hidden">
+                <h2>组队与比赛</h2>
+                <div class="team-formation">
+                    <div class="team-selection">
+                        <h3>队伍 1</h3>
+                        <select id="team1-player1"></select>
+                        <select id="team1-player2"></select>
+                    </div>
+                    <div class="team-selection">
+                        <h3>队伍 2</h3>
+                        <select id="team2-player1"></select>
+                        <select id="team2-player2"></select>
+                    </div>
+                    <button id="confirm-form-teams">确认组队</button>
+                </div>
+                <div id="teams-result"></div>
+
+                <div class="match-section">
+                    <h3>比赛结果</h3>
+                    <div id="match-teams"></div>
+                    <div class="match-result">
+                        <button class="team-btn" data-team="team1">队伍1 获胜</button>
+                        <button class="team-btn" data-team="team2">队伍2 获胜</button>
+                    </div>
+                </div>
+            </section>
+
+            <section id="view-records-section" class="section hidden">
+                <h2>比赛记录</h2>
+                <button id="export-records">导出Excel</button>
+                <div id="records-list"></div>
+            </section>
+
+            <section id="view-rankings-section" class="section hidden">
+                <h2>个人排名</h2>
+                <div id="rankings-list"></div>
+            </section>
+        </main>
+    </div>
+
+    <script src="https://unpkg.com/xlsx/dist/xlsx.full.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
